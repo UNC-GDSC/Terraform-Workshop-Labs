@@ -1,0 +1,13 @@
+# AWS Configuration
+aws_region = "us-east-1"
+
+# Project Configuration
+project_name = "terraform-workshop"
+
+# Network Configuration
+vpc_cidr            = "10.0.0.0/16"   # 65,536 IP addresses
+public_subnet_cidr  = "10.0.1.0/24"   # 256 IP addresses
+private_subnet_cidr = "10.0.2.0/24"   # 256 IP addresses
+
+# Availability Zone
+availability_zone = "us-east-1a"

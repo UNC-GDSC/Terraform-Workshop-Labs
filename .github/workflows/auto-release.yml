@@ -1,0 +1,55 @@
+name: Auto Release
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get latest tag
+        id: latest_tag
+        run: |
+          LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
+          echo "tag=$LATEST_TAG" >> $GITHUB_OUTPUT
+
+      - name: Bump version
+        id: bump
+        run: |
+          VERSION="${{ steps.latest_tag.outputs.tag }}"
+          VERSION="${VERSION#v}"
+          IFS='.' read -r -a parts <<< "$VERSION"
+          ((parts[2]++))
+          NEW_VERSION="v${parts[0]}.${parts[1]}.${parts[2]}"
+          echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Create Release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ steps.bump.outputs.version }}
+          release_name: Release ${{ steps.bump.outputs.version }}
+          body: |
+            ## What's Changed
+            - Updated Terraform labs
+            - See commit history for details
+
+            ## Lab Structure
+            - AWS Labs: ✅ Complete
+            - GCP Labs: ✅ Complete
+            - Azure Labs: ✅ Complete
+
+            Full Changelog: https://github.com/${{ github.repository }}/commits/${{ steps.bump.outputs.version }}
+          draft: false
+          prerelease: false

@@ -1,0 +1,15 @@
+# AWS Configuration
+aws_region = "us-east-1"
+
+# EC2 Instance Configuration
+instance_name = "terraform-lab-instance"
+instance_type = "t2.micro"
+
+# SSH Configuration
+# Generate key with: ssh-keygen -t rsa -b 4096 -f ~/.ssh/terraform-lab-key
+ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAA...your-public-key-here... user@hostname"
+
+# Security Configuration
+# Find your IP at: curl https://ifconfig.me
+# IMPORTANT: Replace with your actual public IP
+allowed_ssh_cidr = "1.2.3.4/32"

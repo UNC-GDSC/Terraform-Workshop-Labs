@@ -1,0 +1,11 @@
+# AWS Configuration
+aws_region = "us-east-1"
+
+# S3 Bucket Configuration
+# IMPORTANT: Bucket names must be globally unique across ALL of AWS
+# Use your name, project, or random string to make it unique
+# Examples:
+#   - "myname-terraform-website-2024"
+#   - "company-project-website-prod"
+#   - "tf-workshop-site-abc123"
+bucket_name = "my-unique-terraform-website-12345"

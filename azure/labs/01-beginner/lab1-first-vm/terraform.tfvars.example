@@ -1,0 +1,11 @@
+prefix   = "terraform-lab"
+location = "East US"
+vm_size  = "Standard_B1s"
+
+admin_username = "azureuser"
+
+# Generate with: ssh-keygen -t rsa -b 4096 -f ~/.ssh/azure-terraform-key
+ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAA...your-public-key-here... user@hostname"
+
+# Optional: Restrict SSH to your IP
+allowed_ssh_cidr = "*"

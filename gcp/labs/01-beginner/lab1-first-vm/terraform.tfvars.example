@@ -1,0 +1,9 @@
+project_id = "your-gcp-project-id"
+region     = "us-central1"
+zone       = "us-central1-a"
+
+instance_name = "terraform-lab-vm"
+machine_type  = "e2-micro"
+
+# Optional: Restrict SSH to your IP
+allowed_ssh_cidr = "0.0.0.0/0"

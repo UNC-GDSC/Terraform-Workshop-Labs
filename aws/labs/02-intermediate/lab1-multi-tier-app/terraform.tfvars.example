@@ -1,0 +1,10 @@
+aws_region = "us-east-1"
+project_name = "multi-tier-app"
+environment = "production"
+
+vpc_cidr = "10.0.0.0/16"
+instance_type = "t3.micro"
+
+asg_min_size = 2
+asg_max_size = 6
+asg_desired_capacity = 3
